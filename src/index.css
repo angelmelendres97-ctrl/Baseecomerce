@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Tema base: lila hielo con azul marino (manual de marca) */
+    --paper: 238 242 255;
+    --panel: 255 255 255;
+    --fg: 11 15 59;
+    --soft: 84 89 128;
+    --brand: 124 58 237;
+    --line: 11 15 59;
+    --btn: 124 58 237;
+    --btn-fg: 255 255 255;
+
+    /* Variables de shadcn (toasts, carrusel, etc.) */
+    --background: 226 100% 97%;
+    --foreground: 235 69% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 235 69% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 235 69% 14%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 226 60% 92%;
+    --secondary-foreground: 235 69% 14%;
+    --muted: 226 60% 92%;
+    --muted-foreground: 233 21% 42%;
+    --accent: 226 60% 92%;
+    --accent-foreground: 235 69% 14%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 228 30% 84%;
+    --input: 228 30% 84%;
+    --ring: 262 83% 58%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: #0B0F3B #EEF2FF;
+  }
+
+  body {
+    @apply bg-paper font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: #7C3AED;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Lenis (scroll suave) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  /* ---------- Temas por sección ---------- */
+  .theme-paper {
+    --paper: 238 242 255;
+    --panel: 255 255 255;
+    --fg: 11 15 59;
+    --soft: 84 89 128;
+    --brand: 124 58 237;
+    --line: 11 15 59;
+    --btn: 124 58 237;
+    --btn-fg: 255 255 255;
+    background-color: rgb(var(--paper));
+    color: rgb(var(--fg));
+  }
+  .theme-ink {
+    --paper: 11 15 59;
+    --panel: 22 27 84;
+    --fg: 255 255 255;
+    --soft: 190 196 232;
+    --brand: 167 139 250;
+    --line: 238 242 255;
+    --btn: 124 58 237;
+    --btn-fg: 255 255 255;
+    background-color: rgb(var(--paper));
+    color: rgb(var(--fg));
+  }
+  .theme-violet {
+    --paper: 124 58 237;
+    --panel: 136 76 242;
+    --fg: 255 255 255;
+    --soft: 233 226 255;
+    --brand: 238 242 255;
+    --line: 255 255 255;
+    --btn: 255 255 255;
+    --btn-fg: 11 15 59;
+    background-color: rgb(var(--paper));
+    color: rgb(var(--fg));
+  }
+
+
+  /* Palabra destacada de los titulares: color plano de marca */
+  .text-gradient {
+    color: rgb(var(--brand));
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(var(--line) / 0.16);
+  }
+
+  /* Etiqueta pequeña sobre los títulos de sección */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-brand;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 8px solid currentColor;
+  }
+
+  .surface {
+    background: rgb(var(--panel));
+    border: 1.5px solid rgb(var(--line) / 0.14);
+    @apply rounded-2xl;
+  }
+
+  /* Patrón institucional del manual: zigzag de cumbres */
+  .brand-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='56' fill='none'%3E%3Cpath d='M10 40 30 18l10 10 16-20 30 32' stroke='%237C3AED' stroke-opacity='.1' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size: 96px 56px;
+  }
+
+  .hairline {
+    height: 1px;
+    background: rgb(var(--line) / 0.14);
+  }
+
+  /* ---------- Botones ---------- */
+  .btn {
+    @apply relative isolate inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-full px-6 text-sm font-semibold transition-[transform,color,border-color] duration-300 active:scale-[0.97];
+  }
+  /* Relleno que sube desde abajo al pasar el cursor */
+  .btn-primary::after,
+  .btn-ghost::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgb(var(--fg));
+    transform: translateY(102%);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-primary:hover::after,
+  .btn-ghost:hover::after {
+    transform: translateY(0);
+  }
+  .btn-primary {
+    @apply btn;
+    background: rgb(var(--btn));
+    color: rgb(var(--btn-fg));
+  }
+  .btn-primary:hover {
+    color: rgb(var(--paper));
+  }
+  .btn-ghost {
+    @apply btn;
+    border: 1.5px solid rgb(var(--fg));
+    color: rgb(var(--fg));
+  }
+  .btn-ghost:hover {
+    color: rgb(var(--paper));
+  }
+
+  /* Enlace con subrayado que se dibuja */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1.5px;
+    transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s;
+  }
+  .link-draw:hover {
+    background-size: 100% 1.5px;
+  }
+
+  .field {
+    @apply flex items-center gap-3 rounded-xl px-4 py-3.5 transition-[border-color,box-shadow] duration-300;
+    border: 1.5px solid rgb(var(--line) / 0.16);
+    background: rgb(var(--paper));
+  }
+  .field:focus-within {
+    border-color: rgb(var(--brand));
+    box-shadow: 4px 4px 0 rgb(var(--brand));
+  }
+  .field input,
+  .field textarea {
+    @apply w-full bg-transparent text-[15px] text-fg placeholder:text-soft/70 focus:outline-none;
+  }
+}
+
+@layer utilities {
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

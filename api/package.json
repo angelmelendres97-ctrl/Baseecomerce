@@ -1,0 +1,40 @@
+{
+  "name": "codecima-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API del panel administrativo de CodeCima (productos y portafolio)",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "dev": "tsc -p tsconfig.build.json && node --env-file=.env dist/main.js",
+    "seed": "node --env-file=.env dist/seed.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.2.12",
+    "@nestjs/core": "^11.2.12",
+    "@nestjs/jwt": "^11.0.2",
+    "@nestjs/mapped-types": "^2.1.1",
+    "@nestjs/platform-express": "^11.2.12",
+    "@nestjs/throttler": "^6.8.0",
+    "argon2": "^0.45.2",
+    "better-sqlite3": "^13.2.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "cookie-parser": "^1.4.7",
+    "helmet": "^9.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3"
+  }
+}

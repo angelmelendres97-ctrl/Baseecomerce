@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "title": "TropicTrade S.A.S",
+    "description": "Sitio web corporativo para empresa exportadora de banano. Incluye presentación institucional, servicios, contacto, animaciones y diseño responsivo optimizado para captar clientes internacionales.",
+    "client": "TropicTrade S.A.S",
+    "image": "/images/Portafolio/tropictrade-portafolio.webp",
+    "category": "web",
+    "link": "https://www.tropictradesas.com"
+  },
+  {
+    "id": 2,
+    "title": "Zahofer Dental",
+    "description": "Sitio web moderno para clínica odontológica. Incluye presentación de servicios dentales, información de contacto, botón de WhatsApp, optimización responsive y estructura pensada para convertir visitas en pacientes.",
+    "client": "Zahofer Dental",
+    "image": "/images/Portafolio/zahofer-portafolio.webp",
+    "category": "web",
+    "link": "https://zahofer.codecima.com"
+  },
+  {
+    "id": 3,
+    "title": "Betadent",
+    "description": "Página web profesional para clínica odontológica. Presenta los servicios dentales, perfil de la doctora, formulario de contacto, conexión con WhatsApp y diseño responsive optimizado para atraer pacientes desde dispositivos móviles.",
+    "client": "Betadent",
+    "image": "/images/Portafolio/betadent-portafolio.webp",
+    "category": "web",
+    "link": "https://dent.codecima.com"
+  },
+  {
+    "id": 4,
+    "title": "ColTalent - Gestión de Talento Humano",
+    "description": "Sistema web desarrollado para la gestión integral de talento humano. Incluye módulos de permisos, historial laboral y académico, evaluaciones, aprobaciones por rol y perfil de empleado. Ideal para instituciones públicas que buscan digitalizar procesos internos.",
+    "client": "GAD Municipal del Cantón Colta",
+    "image": "/images/Portafolio/coltalent-portafolio.webp",
+    "category": "sistemas",
+    "link": "https://coltalent.com"
+  },
+  {
+    "id": 5,
+    "title": "ColtaVirtual - Gestión de Trámites",
+    "description": "Sistema institucional para la gestión digital de trámites. Permite a los ciudadanos realizar solicitudes en línea, recibir notificaciones automáticas y hacer seguimiento del estado de sus trámites. Incluye panel administrativo, control por roles y acceso desde cualquier dispositivo.",
+    "client": "GAD Municipal del Cantón Colta",
+    "image": "/images/Portafolio/coltaenlinea-portafolio.webp",
+    "category": "sistemas",
+    "link": "https://colta-en-linea.com"
+  }
+]

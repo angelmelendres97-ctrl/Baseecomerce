@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1,
+    "title": "Plataforma para",
+    "subtitle": "Gestión del Talento Humano",
+    "description": "ColTalent permite automatizar procesos como permisos, gestión de personal, control de asistencias y organigramas. Ideal para instituciones públicas o privadas que buscan eficiencia en su talento humano.",
+    "features": [
+      "Módulo de permisos",
+      "Organigrama funcional",
+      "Gestión de empleados",
+      "Reportes estadísticos",
+      "Roles y permisos",
+      "Alojado en la nube"
+    ],
+    "benefits": [
+      {
+        "title": "Gestión eficiente",
+        "description": "Optimiza los tiempos y tareas del personal administrativo.",
+        "icon": "FileCheck"
+      },
+      {
+        "title": "Control total",
+        "description": "Visualización y trazabilidad de movimientos y solicitudes.",
+        "icon": "Shield"
+      },
+      {
+        "title": "Roles jerárquicos",
+        "description": "Cada usuario ve lo que le corresponde según su perfil.",
+        "icon": "Users"
+      },
+      {
+        "title": "En la nube",
+        "description": "Disponible 24/7 desde cualquier navegador.",
+        "icon": "Database"
+      }
+    ],
+    "image": "/images/coltalent-pc.webp",
+    "link": "https://coltalent.com/",
+    "showOnHome": true,
+    "homeSubtitle": "Gestión de Talento Humano - ColTalent",
+    "homeDescription": "Automatiza y optimiza la administración del personal con ColTalent. Una herramienta versátil para instituciones públicas, privadas y emprendimientos que buscan eficiencia, transparencia y orden en su gestión de talento humano.",
+    "homeFeatures": [
+      "Gestión de permisos y vacaciones",
+      "Historial académico y laboral",
+      "Evaluaciones de desempeño",
+      "Módulo de perfil del empleado",
+      "Reportes automáticos",
+      "Aprobaciones jerárquicas por rol"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Plataforma para",
+    "subtitle": "Gestión de Trámites Municipales",
+    "description": "ColtaVirtual es un sistema para la digitalización de trámites, ideal para municipios y entidades públicas. Permite el seguimiento en línea y mejora la transparencia de las solicitudes.",
+    "features": [
+      "Módulo de trámites externos e internos",
+      "Seguimiento en línea",
+      "Roles de atención por área",
+      "Notificaciones automáticas",
+      "Control de tiempos por trámite",
+      "Acceso desde cualquier dispositivo"
+    ],
+    "benefits": [
+      {
+        "title": "Transparencia",
+        "description": "Los ciudadanos pueden seguir el estado de sus trámites.",
+        "icon": "Clock"
+      },
+      {
+        "title": "Alta disponibilidad",
+        "description": "Sistema en línea, siempre accesible.",
+        "icon": "Server"
+      },
+      {
+        "title": "Optimización institucional",
+        "description": "Mejora los tiempos de atención y elimina el papel.",
+        "icon": "Zap"
+      },
+      {
+        "title": "Control por roles",
+        "description": "Cada área solo accede a lo que le corresponde.",
+        "icon": "Shield"
+      }
+    ],
+    "image": "/images/colta-en-linea-pc.webp",
+    "link": "https://colta-en-linea.com/",
+    "showOnHome": true,
+    "homeSubtitle": "Gestión de Trámites - ColtaVirtual",
+    "homeDescription": "Digitaliza los procesos institucionales y mejora la atención ciudadana con ColtaVirtual. Un sistema de gestión de trámites orientado a municipalidades, GADs y entidades públicas que buscan eficiencia, control y transparencia.",
+    "homeFeatures": [
+      "Registro y seguimiento de trámites",
+      "Notificaciones automáticas al ciudadano",
+      "Panel de seguimiento institucional",
+      "Historial de actuaciones y estados",
+      "Roles de usuario por área",
+      "Acceso desde cualquier dispositivo"
+    ]
+  }
+]

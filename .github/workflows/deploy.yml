@@ -1,0 +1,90 @@
+name: CI y despliegue
+
+# - En cada pull request: comprueba que el sitio y la API compilan.
+# - Al llegar cambios a main: vuelve a comprobar y despliega en producción.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Un despliegue en marcha nunca se cancela a medias; las comprobaciones de PR sí.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verificar:
+    name: Verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            api/package-lock.json
+
+      - name: Sitio · instalar y compilar
+        run: |
+          npm ci
+          npm run build
+
+      - name: API · instalar, revisar tipos y compilar
+        working-directory: api
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+
+  desplegar:
+    name: Desplegar en producción
+    needs: verificar
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Preparar SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # La llave solo puede ejecutar el script de despliegue del servidor, que
+      # respalda la base, construye, activa y vuelve atrás si algo falla.
+      - name: Enviar código y desplegar
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          git archive --format=tar.gz HEAD | ssh \
+            -i ~/.ssh/deploy_key \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ServerAliveInterval=30 \
+            "$DEPLOY_USER@$DEPLOY_HOST" "$GITHUB_SHA"
+
+      - name: Comprobar el sitio desde fuera
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: |
+          curl -fsS --retry 5 --retry-delay 3 -m 15 "$SITE_URL/api/health" | grep -q '"ok":true'
+          curl -fsS --retry 5 --retry-delay 3 -m 15 -o /dev/null "$SITE_URL/"
+
+      - name: Borrar la llave
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

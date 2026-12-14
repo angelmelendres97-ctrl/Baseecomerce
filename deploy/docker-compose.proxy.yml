@@ -1,0 +1,17 @@
+# Complemento para servidores donde un proxy inverso externo (Caddy, Traefik…)
+# publica el dominio con HTTPS. Une el contenedor web a la red de ese proxy para
+# que pueda alcanzarlo por nombre (codecima-web-1) también tras cada despliegue.
+#
+# Se activa en el servidor desde /opt/codecima-web/deploy.env:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.proxy.yml
+#   PROXY_NETWORK=<red de Docker del proxy>
+services:
+  web:
+    networks:
+      - default
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:?define PROXY_NETWORK en deploy.env}

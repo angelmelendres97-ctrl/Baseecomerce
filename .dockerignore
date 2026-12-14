@@ -1,0 +1,11 @@
+.git
+node_modules
+dist
+api/node_modules
+api/dist
+api/data
+api/uploads
+api/.env
+api/.env.*
+deploy/api.env
+*.log

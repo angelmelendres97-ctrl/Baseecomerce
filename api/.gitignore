@@ -1,0 +1,10 @@
+node_modules
+dist
+# Secretos y datos locales: nunca al repositorio
+.env
+.env.*
+!.env.example
+/data/
+*.sqlite
+*.sqlite-*
+/uploads/

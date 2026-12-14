@@ -1,0 +1,39 @@
+# Sitio (nginx) + API (NestJS/SQLite). Ejecutar desde la carpeta deploy/:
+#   docker compose up -d --build
+name: codecima
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    ports:
+      - "${WEB_PORT:-80}:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ..
+      dockerfile: api/Dockerfile
+    # Secretos y ajustes (copiar de ../api/.env.example). No se publica ningún puerto:
+    # solo nginx habla con la API por la red interna de Docker.
+    env_file: ./api.env
+    # Fijos para el contenedor: tienen prioridad sobre lo que diga api.env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3001"
+      TRUST_PROXY: "true"
+      DATABASE_PATH: /app/data/codecima.sqlite
+      UPLOADS_DIR: /app/uploads
+      SEED_DATA_DIR: /app/seed-data
+    volumes:
+      - api-data:/app/data
+      - api-uploads:/app/uploads
+    restart: unless-stopped
+
+volumes:
+  api-data:
+  api-uploads:
